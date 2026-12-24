@@ -71,7 +71,7 @@ export function getCliCredentialPathCandidates(opts = {}) {
   const plat = opts.platformName || platform();
   const home = opts.homeDir || homedir();
 
-  if (plat !== "linux") return [];
+  if (plat !== "linux" && plat !== "darwin") return [];
   return [join(home, ".local", "share", "devin", "credentials.toml")];
 }
 

@@ -1,6 +1,8 @@
 import { describe, it } from "node:test";
+import { join } from "node:path";
 import assert from "node:assert/strict";
 import {
+  getCredentialSources,
   getDbPath,
   getDbPathCandidates,
   extractApiKeyFromToml,
@@ -41,6 +43,16 @@ describe("credential compatibility", () => {
     });
   }
 
+  it("checks Devin CLI credentials before desktop databases on macOS", () => {
+    const homeDir = "/Users/tester";
+    const sources = getCredentialSources({ platformName: "darwin", homeDir });
+    assert.deepEqual(sources[0], {
+      type: "toml",
+      path: join(homeDir, ".local", "share", "devin", "credentials.toml"),
+    });
+    assert.equal(sources[1].type, "sqlite");
+  });
+
   it("accepts Devin session tokens without an sk- prefix", () => {
     assert.equal(
       extractApiKeyFromToml('token = "devin-session-example-token"\n'),
@@ -61,7 +73,6 @@ describe("extractKey", () => {
   it("returns error for invalid DB file", async () => {
     // Create a temp file that's not a valid SQLite DB
     const { writeFileSync, unlinkSync, mkdtempSync } = await import("node:fs");
-    const { join } = await import("node:path");
     const { tmpdir } = await import("node:os");
     const dir = mkdtempSync(join(tmpdir(), "fc-ek-"));
     const fake = join(dir, "state.vscdb");

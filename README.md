@@ -80,7 +80,7 @@ Desktop credentials are discovered in this order: `Devin`, legacy `Deviv`, then 
 | Windows | `%APPDATA%/Devin/User/globalStorage/state.vscdb` |
 | Linux | `~/.config/Devin/User/globalStorage/state.vscdb` |
 
-On WSL/Linux, the server first checks Devin CLI credentials at `~/.local/share/devin/credentials.toml`. If a Windows-extracted key returns 403 inside WSL, run `devin login` inside WSL and retry.
+On macOS and Linux (including WSL), the server first checks Devin CLI credentials at `~/.local/share/devin/credentials.toml`. If a Windows-extracted key returns 403 inside WSL, run `devin login` inside WSL and retry.
 
 ### 2. Configure MCP Client
 
